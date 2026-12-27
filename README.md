@@ -11,18 +11,17 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 1. **Structured cohort** (SQL): ICD-9 428.x admissions through multi-table joins, with age at
    first and last admission, mortality, length of stay and comorbidity flags.
 2. **LVEF extraction** (SQL, regex): ejection fraction from clinical notes with very different
-   wordings, averaged per patient.
+   wordings, averaged per patient (`R/lvef.R`).
 3. **Phenotyping**: heart-failure subtype based on European Society of Cardiology thresholds
-   (HFrEF below 41%, HFmrEF 41–50%, HFpEF above 50%).
+   (HFrEF up to 40%, HFmrEF 41–49%, HFpEF from 50%).
 4. **Medication extraction** (R, `stringr`): medication names, doses, units and frequencies from the
    admission list of one discharge summary.
 
 ## Limitations
 
-- **LVEF ranges:** tested on invented sentences, "LVEF 45-50%" gives 47.5, but "LVEF: 45-50%" gives 25
-  because the text before the number breaks the conversion. "45 to 50%" keeps only the first value.
-- **Missed wordings:** on MariaDB, "LVEF is estimated at 60%" returns 0 instead of a missing value.
-- **Coronary disease flag:** the ICD-9 range is compared as text, so five-digit 414 codes such as 414.01 are left out.
+- **LVEF extraction** passes the tests on invented sentences, but has not been validated against manual
+  annotation. It reads the first plausible value of each note, and "EF" on its own is not recognised.
+- **Averaging** the values of each patient hides changes over time.
 - **Medication patterns** were written for a single note and may not fit other formats.
 
 ## Data access
@@ -68,8 +67,14 @@ The notebook is published without outputs, because they can contain patient data
 jupyter nbconvert --clear-output --inplace notebooks/lvef_phenotyping.ipynb
 ```
 
-Before running it, set `note_subject_id` and `note_chartdate` in the notebook to a discharge summary from
-your own copy of the database.
+The extraction can be tested without MIMIC-III access:
+
+```bash
+Rscript tests/test_lvef.R
+```
+
+The last section, on medications, is optional. It needs `note_subject_id` and `note_chartdate` set to a
+discharge summary from your own copy of the database.
 
 ## References
 
