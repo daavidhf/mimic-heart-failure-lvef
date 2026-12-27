@@ -44,7 +44,7 @@ sentences in `tests/synthetic_notes.R`.
 ## Database connection
 
 The R code reads the MySQL connection settings from environment variables (port 3306). Copy
-`.Renviron.example` to `.Renviron`, fill in the values and restart R from the folder that contains it:
+`.Renviron.example` to `.Renviron` and fill in the values. The notebook loads it from the repository root:
 
 | Variable | Value |
 |---|---|
@@ -59,10 +59,16 @@ The R code reads the MySQL connection settings from environment variables (port 
 
 ```bash
 # install.packages(c("dplyr", "tidyr", "tibble", "stringr", "ggplot2", "RMariaDB"))
-Rscript code/lvef_phenotyping.R
+jupyter notebook notebooks/lvef_phenotyping.ipynb   # needs the R kernel (IRkernel)
 ```
 
-Before running it, set `note_subject_id` and `note_chartdate` in the script to a discharge summary from
+The notebook is published without outputs, because they can contain patient data. Clear them again before every commit:
+
+```bash
+jupyter nbconvert --clear-output --inplace notebooks/lvef_phenotyping.ipynb
+```
+
+Before running it, set `note_subject_id` and `note_chartdate` in the notebook to a discharge summary from
 your own copy of the database.
 
 ## References

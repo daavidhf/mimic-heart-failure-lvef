@@ -16,6 +16,7 @@ data/
 
 # Rendered documents and notebooks can embed query results and note text
 *.ipynb
+!notebooks/lvef_phenotyping.ipynb
 *.html
 *.pdf
 *.docx
