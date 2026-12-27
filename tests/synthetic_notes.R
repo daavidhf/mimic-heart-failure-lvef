@@ -6,8 +6,8 @@ synthetic_echo <- data.frame(
   text = c(
     "LVEF 35%.",
     "Left ventricular ejection fraction is estimated at 60%.",
-    "Overall systolic function is mildly depressed (EF 45-50%).",
-    "Ejection fraction = 25 %",
+    "LVEF 45-50%.",
+    "Ejection fraction 25%",
     "LVEF >55%",
     "Left ventricular systolic function is normal.",
     "Aortic valve area reduced by 30%."
@@ -17,11 +17,10 @@ synthetic_echo <- data.frame(
 )
 
 synthetic_discharge <- paste(
-  "Discharge Medications:",
-  "1. Exampril 10 mg Tablet Sig: One (1) Tablet PO DAILY.",
-  "2. Placebolol 25 mg Tablet Sig: One (1) Tablet PO BID.",
-  "3. Testosemide 40 mg Tablet Sig: One (1) Tablet PO once a day.",
-  "Discharge Disposition:",
-  "Home",
+  "MEDICATIONS ON ADMISSION:",
+  "1. Exampril 10 mg p.o. b.i.d.",
+  "2. Placebolol 25 mg p.o. q.d.",
+  "",
+  "ALLERGIES: none.",
   sep = "\n"
 )

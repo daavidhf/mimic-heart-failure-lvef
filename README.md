@@ -2,19 +2,28 @@
 
 A SQL and regex pipeline that builds a heart-failure cohort from MIMIC-III and classifies patients
 by left ventricular ejection fraction (LVEF), a value that is mostly written in free-text
-echocardiogram reports.
+clinical notes.
 
 Three-person team project for the **Electronic Health Records** course, MSc in Health Data Science (URV).
 
 ## Methods
 
 1. **Structured cohort** (SQL): ICD-9 428.x admissions through multi-table joins, with age at
-   diagnosis, mortality, length of stay and comorbidity flags.
-2. **LVEF extraction** (SQL, regex): ejection fraction from echocardiogram reports with very
-   different wordings.
-3. **Phenotyping**: heart-failure subtype by European Society of Cardiology thresholds.
-4. **Medication extraction** (R, `stringr`): medication list from a discharge note, compared with
-   the structured prescription tables to document where the method fails.
+   first and last admission, mortality, length of stay and comorbidity flags.
+2. **LVEF extraction** (SQL, regex): ejection fraction from clinical notes with very different
+   wordings, averaged per patient.
+3. **Phenotyping**: heart-failure subtype based on European Society of Cardiology thresholds
+   (HFrEF below 41%, HFmrEF 41–50%, HFpEF above 50%).
+4. **Medication extraction** (R, `stringr`): medication names, doses, units and frequencies from the
+   admission list of one discharge summary.
+
+## Limitations
+
+- **LVEF ranges:** tested on invented sentences, "LVEF 45-50%" gives 47.5, but "LVEF: 45-50%" gives 25
+  because the text before the number breaks the conversion. "45 to 50%" keeps only the first value.
+- **Missed wordings:** on MariaDB, "LVEF is estimated at 60%" returns 0 instead of a missing value.
+- **Coronary disease flag:** the ICD-9 range is compared as text, so five-digit 414 codes such as 414.01 are left out.
+- **Medication patterns** were written for a single note and may not fit other formats.
 
 ## Data access
 
@@ -45,6 +54,16 @@ The R code reads the MySQL connection settings from environment variables (port 
 | `MIMIC_DB` | Name of the MIMIC-III database |
 
 `.Renviron` is listed in `.gitignore`, so credentials stay on your machine.
+
+## Running the code
+
+```bash
+# install.packages(c("dplyr", "tidyr", "tibble", "stringr", "ggplot2", "RMariaDB"))
+Rscript code/lvef_phenotyping.R
+```
+
+Before running it, set `note_subject_id` and `note_chartdate` in the script to a discharge summary from
+your own copy of the database.
 
 ## References
 
