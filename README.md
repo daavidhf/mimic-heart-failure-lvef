@@ -17,6 +17,12 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 4. **Medication extraction** (R, `stringr`): medication names, doses, units and frequencies from the
    admission list of one discharge summary.
 
+## Status
+
+The LVEF extraction, the comorbidity codes and the subtype thresholds were corrected after the course, from
+[this original version](https://github.com/daavidhf/mimic-heart-failure-lvef/blob/fb9191a66dbe38d78ed790d6b7cdd47024326511/notebooks/lvef_phenotyping.ipynb).
+The corrected code has been tested on invented data but not re-run on MIMIC-III, so no results are reported.
+
 ## Limitations
 
 - **LVEF extraction** passes the tests on invented sentences, but has not been validated against manual
