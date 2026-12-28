@@ -1,10 +1,10 @@
-# Heart-Failure Cohort and LVEF Phenotyping (MIMIC-III)
+# Heart-failure cohort and LVEF phenotyping (MIMIC-III)
 
-A SQL and regex pipeline that builds a heart-failure cohort from MIMIC-III and classifies patients
-by left ventricular ejection fraction (LVEF), a value that is mostly written in free-text
-clinical notes.
+Heart failure is classified by left ventricular ejection fraction (LVEF), but in MIMIC-III that number is mostly written in
+free-text clinical notes. This project builds a heart-failure cohort with SQL, pulls the LVEF out of the notes with regex
+and assigns each patient a subtype.
 
-Three-person team project for the **Electronic Health Records** course, MSc in Health Data Science (URV).
+It began as a three-person assignment for the **Electronic Health Records** course (MSc in Health Data Science, URV).
 
 ## Methods
 
@@ -25,17 +25,17 @@ The corrected code has been tested on invented data but not re-run on MIMIC-III,
 
 ## Limitations
 
-- **LVEF extraction** passes the tests on invented sentences, but has not been validated against manual
-  annotation. It reads the first plausible value of each note, and "EF" on its own is not recognised.
-- **Averaging** the values of each patient hides changes over time.
-- **Medication patterns** were written for a single note and may not fit other formats.
+The LVEF extraction passes the tests on invented sentences, but nobody has compared it with manual annotation yet. It reads
+the first plausible value of each note and does not recognise "EF" on its own. Averaging the values of each patient also
+hides changes over time.
+
+The medication patterns were written for a single note and may not fit other formats.
 
 ## Data access
 
-**This repository contains no patient data**: no extracts, no note text and no patient or
-admission identifiers. Only code and aggregate results are shared.
+There is **no patient data** here: no extracts, no note text and no patient or admission identifiers.
 
-MIMIC-III is distributed by PhysioNet under a credentialed licence. To run the code:
+PhysioNet distributes MIMIC-III under a credentialed licence. To run the code:
 
 1. Become a credentialed user on [PhysioNet](https://physionet.org/).
 2. Complete the CITI "Data or Specimens Only Research" training and submit it.
